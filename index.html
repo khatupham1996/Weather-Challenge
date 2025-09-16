@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <script defer src="./main.js"></script>
+    <title>Frontend Mentor | Weather app</title>
+  </head>
+  <body style="height: 1200px">
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <!-- logo -->
+          <div class="header-top__logo">
+            <a href="#!"
+              ><img
+                src="./assets/images/logo.svg"
+                alt="Weather now"
+                class="logo-icon"
+            /></a>
+          </div>
+          <div class="header-top__drop">
+            <button class="btn" onclick="toggleUnitsModal()">
+              <img src="./assets/images/icon-units.svg" alt="units" />
+              <p>Units</p>
+              <img
+                src="./assets/images/icon-dropdown.svg"
+                alt="icon-dropdown"
+              />
+            </button>
+          </div>
+        </div>
+        <div>
+          <h1 class="header-title">How's the sky looking today?</h1>
+        </div>
+        <section class="hero">
+          <section class="hero-search">
+            <input
+              type="text"
+              id="searchBox"
+              class="hero-search__bar"
+              placeholder="Search for a place..."
+            />
+            <button class="hero-search__btn">Search</button>
+          </section>
+          <section class="hero-content">
+            <!-- hero left -->
+            <section class="hero-left">
+              <div class="hero-info">
+                <div class="hero-city">
+                  <h2 class="hero-city__location">Berline, Germany</h2>
+                  <span class="hero-city__date"> Tuesday, Aug 5, 2025 </span>
+                </div>
+                <div class="hero-weather">
+                  <div class="hero-weather__icon">
+                    <img
+                      src="./assets/images/icon-sunny.webp"
+                      alt="sunny icon"
+                      class="hero-weather__icon--thumb"
+                    />
+                  </div>
+                  <div class="hero-weather__temp">20&deg;</div>
+                </div>
+              </div>
+              <div class="hero-details">
+                <div class="hero-detail">
+                  <h6 class="hero-detail__title">Feels Like</h6>
+                  <p class="hero-detail__desc">18&deg;</p>
+                </div>
+                <div class="hero-detail">
+                  <h6 class="hero-detail__title">Humidity</h6>
+                  <p class="hero-detail__desc">46%</p>
+                </div>
+                <div class="hero-detail">
+                  <h6 class="hero-detail__title">Wind</h6>
+                  <p class="hero-detail__desc">14 km/h</p>
+                </div>
+                <div class="hero-detail">
+                  <h6 class="hero-detail__title">Precipitation</h6>
+                  <p class="hero-detail__desc">0 mm</p>
+                </div>
+              </div>
+              <div class="hero-forecast">
+                <h6 class="hero-forecast__title">Daily forecast</h6>
+                <div class="hero-forcast__details">
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-rain.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-drizzle.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-sunny.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-storm.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-snow.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                  <div class="hero-forcast__detail">
+                    <p class="hero-forcast__detail--label">Tue</p>
+                    <div class="hero-forcast__image">
+                      <img
+                        src="./assets/images/icon-fog.webp"
+                        alt=""
+                        class="image-thumb"
+                      />
+                    </div>
+                    <div class="hero-forcast__temperature">
+                      <p class="hero-forcast__temperature--temp">20&deg;</p>
+                      <p class="hero-forcast__temperature--temp">14&deg;</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- hero right -->
+            <section class="hero-right">
+              <div class="hero-hour">
+                <div class="hero-hourly">
+                  <h6 class="hero-hourly__title">Hourly forecast</h6>
+                  <div class="hero-dropdown" onclick="toggleDropdown()">
+                    <span class="hero-dropdown__text">Tuesday</span>
+                    <img
+                      src="./assets/images/icon-dropdown.svg"
+                      alt="icon-dropdown"
+                    />
+                  </div>
+                  <div class="hero-dropdown__menu" id="dropdownMenu">
+                    <div
+                      class="hero-dropdown__item"
+                      onclick="selectDay('Monday')"
+                    >
+                      Monday
+                    </div>
+                    <div
+                      class="hero-dropdown__item selected"
+                      onclick="selectDay('Tuesday')"
+                    >
+                      Tuesday
+                    </div>
+                    <div
+                      class="hero-dropdown__item"
+                      onclick="selectDay('Wednesday')"
+                    >
+                      Wednesday
+                    </div>
+                    <div
+                      class="hero-dropdown__item"
+                      onclick="selectDay('Thursday')"
+                    >
+                      Thursday
+                    </div>
+                    <div
+                      class="hero-dropdown__item"
+                      onclick="selectDay('Friday')"
+                    >
+                      Friday
+                    </div>
+                    <div
+                      class="hero-dropdown__item"
+                      onclick="selectDay('Saturday')"
+                    >
+                      Saturday
+                    </div>
+                    <div
+                      class="hero-dropdown__item"
+                      onclick="selectDay('Sunday')"
+                    >
+                      Sunday
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-grids">
+                  <!-- item 1 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+
+                  <!-- item 2 -->
+                  <div class="hero-grid">
+                    <div class="hero-grid__details">
+                      <img
+                        src="./assets/images/icon-partly-cloudy.webp"
+                        alt=""
+                        class="image-thumbs"
+                      />
+
+                      <p class="hero-grid__desc">3 PM</p>
+                    </div>
+                    <p class="hero-grid__temp">20&deg;</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </section>
+      </div>
+    </header>
+
+    <div class="units-modal" id="unitsModal">
+      <div class="units-modal__content" style="color: white">
+        <div class="units-modal__header">
+          <h2 class="units-modal__title">Unit Settings</h2>
+          <button class="units-modal__close" onclick="toggleUnitsModal()">
+            &times;
+          </button>
+        </div>
+        <div class="units-modal__sections">
+          <!-- Imperial Units Section -->
+          <div class="units-modal__section">
+            <h3 class="units-modal__section--title">Switch to Imperial</h3>
+            <!-- Temperature -->
+            <div class="units-modal__category">
+              <h4 class="units-modal__category--title">Temperature</h4>
+              <div
+                class="units-modal__option"
+                data-category="imperial-temp"
+                data-value="celsius"
+              >
+                <span class="units-modal__option--label"
+                  >Celsius (&deg;C)
+                </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+              <div
+                class="units-modal__option units-modal__option--selected"
+                data-category="imperial-temp"
+                data-value="fahrenheit"
+              >
+                <span class="units-modal__option--label"
+                  >fahrenheit (&deg;F)
+                </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+            </div>
+            <!-- Wind Speed -->
+            <div class="units-modal__category">
+              <h4 class="units-modal__category--title">Wind Speed</h4>
+              <div
+                class="units-modal__option units-modal__option--selected"
+                data-category="imperial-wind"
+                data-value="kmh"
+              >
+                <span class="units-modal__option--label">Km/h </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+              <div
+                class="units-modal__option"
+                data-category="imperial-wind"
+                data-value="fahrenheit"
+              >
+                <span class="units-modal__option--label">mph </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+            </div>
+            <!-- Precipitation -->
+            <div class="units-modal__category">
+              <h4 class="units-modal__category--title">Precipitation</h4>
+              <div
+                class="units-modal__option units-modal__option--selected"
+                data-category="imperial-precipitation"
+                data-value="mm"
+              >
+                <span class="units-modal__option--label"
+                  >Millimeters (mm)
+                </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+              <div
+                class="units-modal__option"
+                data-category="imperial-precipitation"
+                data-value="fahrenheit"
+              >
+                <span class="units-modal__option--label">inches (in) </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+            </div>
+          </div>
+          <!-- Metric unit section -->
+          <div class="units-modal__section">
+            <h3 class="units-modal__section--title">Switch to Metric</h3>
+            <div class="units-modal__category">
+              <h4 class="units-modal__category--title">Temperature</h4>
+              <div
+                class="units-modal__option units-modal__option--selected"
+                data-category="metric-temp"
+                data-value="celsius"
+              >
+                <span class="units-modal__option--label"
+                  >Celsius (&deg;C)
+                </span>
+
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+              <div
+                class="units-modal__option"
+                data-category="metric-temp"
+                data-value="fahrenheit"
+              >
+                <span class="units-modal__option--label"
+                  >fahrenheit (&deg;F)
+                </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+            </div>
+            <!-- Wind Speed -->
+            <div class="units-modal__category">
+              <h4 class="units-modal__category--title">Wind Speed</h4>
+              <div
+                class="units-modal__option"
+                data-category="metric-wind"
+                data-value="kmh"
+              >
+                <span class="units-modal__option--label">Km/h </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+              <div
+                class="units-modal__option units-modal__option--selected"
+                data-category="metric-wind"
+                data-value="fahrenheit"
+              >
+                <span class="units-modal__option--label">mph </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+            </div>
+            <!-- Precipitation -->
+            <div class="units-modal__category">
+              <h4 class="units-modal__category--title">Precipitation</h4>
+              <div
+                class="units-modal__option"
+                data-category="metric-precipitation"
+                data-value="mm"
+              >
+                <span class="units-modal__option--label"
+                  >Millimeters (mm)
+                </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+              <div
+                class="units-modal__option units-modal__option--selected"
+                data-category="metric-precipitation"
+                data-value="fahrenheit"
+              >
+                <span class="units-modal__option--label">inches (in) </span>
+                <img
+                  src="./assets/images/icon-checkmark.svg"
+                  alt="icon-checkmark"
+                  class="units-modal__option--check"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
